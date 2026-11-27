@@ -1,0 +1,196 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// User model for CMS admin authentication
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String   // Hashed password
+  role      String   @default("ADMIN") // ADMIN, EDITOR
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Media upload records (images, documents, banners, etc.)
+model Media {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  url          String
+  createdAt    DateTime @default(now())
+}
+
+// Portfolio projects for CMS management
+model Project {
+  id          String   @id @default(cuid())
+  slug        String?  @unique
+  code        String   // e.g. "PROJECT 01 — SEROJA COFFEE ESTATE"
+  titleEn     String
+  titleId     String
+  descEn      String
+  descId      String
+  roleEn      String
+  roleId      String
+  year        String
+  image       String   // URL or local asset path
+  altEn       String?
+  altId       String?
+  demoUrl     String?  // Live preview / demo URL
+  githubUrl   String?  // Repository URL
+  figmaUrl    String?  // Design prototype URL
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Experience items for CMS management
+model Experience {
+  id          String   @id @default(cuid())
+  periodEn    String   // e.g. "2026 — Present"
+  periodId    String   // e.g. "2026 — Sekarang"
+  roleEn      String
+  roleId      String
+  org         String   // Organization / Company
+  descEn      String
+  descId      String
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Skills grouped by category for CMS management
+model Skill {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // TECHNICAL, DESIGN, ANALYSIS, TOOLS
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// Education and Certifications for CMS management
+model Education {
+  id               String   @id @default(cuid())
+  type             String   // "EDUCATION" or "CERTIFICATION"
+  periodEn         String?
+  periodId         String?
+  titleEn          String   // School name or Certification title
+  titleId          String
+  subtitleEn       String?  // Programme or Issuer (e.g. AWS)
+  subtitleId       String?
+  badgeTextEn      String?  // e.g. "Certified"
+  badgeTextId      String?  // e.g. "Tersertifikasi"
+  order            Int      @default(0)
+  published        Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// Profile and Hero settings for CMS management
+model Profile {
+  id               String   @id @default("default")
+  name             String   @default("Leticia Arinbi")
+  labelYear        String   @default("PORTFOLIO · 2026")
+  headlineEn       String   @default("Turning Ideas Into Meaningful Digital Experiences.")
+  headlineId       String   @default("Mengubah Ide Menjadi Pengalaman Digital yang Bermakna.")
+  rolesEn          String   @default("Information Management Student,Product Owner,Data Analyst,UI/UX Designer")
+  rolesId          String   @default("Mahasiswa Manajemen Informatika,Product Owner,Analis Data,UI/UX Designer")
+  bioEn            String   @default("I am passionate about understanding people, exploring ideas, and transforming complex needs into thoughtful digital experiences.")
+  bioId            String   @default("Saya bersemangat dalam memahami kebutuhan pengguna, mengeksplorasi ide, dan mengubah kebutuhan yang kompleks menjadi pengalaman digital yang bermakna.")
+  locationEn       String   @default("Padang, West Sumatra, Indonesia")
+  locationId       String   @default("Padang, Sumatera Barat, Indonesia")
+  avatar           String   @default("/assets/images/profile.jpeg")
+  availableForWork Boolean  @default(true)
+  availabilityEn   String   @default("Available for Internship & Full-time")
+  availabilityId   String   @default("Terbuka untuk Magang & Kerja Full-time")
+  resumeUrl        String?
+  email            String?  @default("leticiaarinbi@gmail.com")
+  phone            String?
+  linkedin         String?  @default("https://www.linkedin.com/in/leticiaarinbi/")
+  github           String?  @default("https://github.com/leticiaarinbi")
+  instagram        String?
+  whatsapp         String?
+  // About Me Section Customization
+  aboutQuoteEn     String?  @default("\"Bridging business needs, user insights, and technology.\"")
+  aboutQuoteId     String?  @default("\"Menghubungkan kebutuhan bisnis, wawasan pengguna, dan teknologi.\"")
+  aboutEduEn       String?  @default("Politeknik Negeri Padang")
+  aboutEduId       String?  @default("Politeknik Negeri Padang")
+  aboutProgEn      String?  @default("Information Management · Semester 5")
+  aboutProgId      String?  @default("Manajemen Informatika · Semester 5")
+  aboutP1En        String?  @default("I am an <span class=\"about-highlight\">Information Management student</span> at Politeknik Negeri Padang with an interest in digital product development, business analysis, and user experience design.")
+  aboutP1Id        String?  @default("Saya merupakan <span class=\"about-highlight\">mahasiswa Program Studi Manajemen Informatika</span> di Politeknik Negeri Padang yang memiliki ketertarikan pada pengembangan produk digital, analisis bisnis, dan perancangan pengalaman pengguna.")
+  aboutP2En        String?  @default("I enjoy understanding problems, exploring user needs, and transforming ideas into structured and <span class=\"about-highlight\">meaningful digital solutions</span>.")
+  aboutP2Id        String?  @default("Saya senang memahami suatu permasalahan, menggali kebutuhan pengguna, serta mengembangkan ide menjadi <span class=\"about-highlight\">solusi digital yang terstruktur dan memiliki tujuan</span>.")
+  aboutP3En        String?  @default("Through academic projects and collaborative experiences, I continue to develop my ability to connect business perspectives, user needs, and technology.")
+  aboutP3Id        String?  @default("Melalui berbagai proyek akademik dan pengalaman kolaboratif, saya terus mengembangkan kemampuan untuk menghubungkan perspektif bisnis, kebutuhan pengguna, dan teknologi.")
+  updatedAt        DateTime @updatedAt
+}
+
+// Incoming contact inquiries and messages for CMS inbox
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  category  String   @default("GENERAL") // GENERAL, JOB_OFFER, FREELANCE, COLLABORATION
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Testimonials and recommendations from colleagues, mentors, and clients
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  roleEn      String
+  roleId      String
+  company     String   // e.g. "Tech Innovate Lab", "Universitas Andalas", "Client"
+  avatar      String?  // Avatar photo URL
+  contentEn   String   // Recommendation quote in English
+  contentId   String   // Recommendation quote in Indonesian
+  rating      Int      @default(5) // 1 to 5 stars
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// SEO & OpenGraph Social Share Settings for CMS management
+model SeoSettings {
+  id             String   @id @default("default")
+  metaTitleEn    String   @default("Leticia Arinbi — Portfolio | Product Owner & UI/UX Designer")
+  metaTitleId    String   @default("Leticia Arinbi — Portofolio | Product Owner & Desainer UI/UX")
+  metaDescEn     String   @default("Explore the portfolio of Leticia Arinbi, a Product Owner, Data Analyst, and UI/UX Designer dedicated to crafting human-centered digital experiences.")
+  metaDescId     String   @default("Jelajahi portofolio Leticia Arinbi, seorang Product Owner, Analis Data, dan Desainer UI/UX yang berfokus menciptakan pengalaman digital berpusat pada manusia.")
+  keywords       String   @default("Leticia Arinbi, Product Owner, UI/UX Designer, Data Analyst, Information Management, Portfolio, Indonesia")
+  ogImage        String   @default("/assets/images/profile.jpeg")
+  ogTitleEn      String?
+  ogTitleId      String?
+  ogDescEn       String?
+  ogDescId       String?
+  canonicalUrl   String   @default("https://leticiaarinbi.com")
+  authorName     String   @default("Leticia Arinbi")
+  twitterHandle  String?  @default("@leticiaarinbi")
+  updatedAt      DateTime @updatedAt
+}
+
+// Lightweight, GDPR-compliant Analytics Event Tracker
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String   // "pageview", "cv_download", "project_click", "contact_submit"
+  path      String   @default("/")
+  target    String?  // e.g. project code/title or file name
+  referrer  String?  // e.g. "linkedin.com", "google.com", "direct"
+  ipHash    String?  // Anonymized daily hash for unique visitors
+  createdAt DateTime @default(now())
+}
